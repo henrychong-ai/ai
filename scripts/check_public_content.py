@@ -14,6 +14,7 @@ and `@allow NAME` exempts one. Findings never repeat the matched text.
 Exit codes: 0 clean, 1 findings, 2 could not run (for example, a configured list is missing).
 """
 
+import os
 import re
 import subprocess
 import sys
@@ -125,14 +126,13 @@ def scan(where: str, text: str, rules) -> list[str]:
 
 
 def scan_files(rules, staged: bool) -> list[str]:
-    root = Path(git("rev-parse", "--show-toplevel").strip())
     found = []
     for path in filter(None, git("ls-files", "-z").split("\0")):
         found += [f"{path}: {label} in the file name" for label in labels(path, rules)]
         if staged:
             text = git("show", f":{path}")
-        elif (root / path).is_file():
-            text = (root / path).read_text(encoding="utf-8", errors="replace")
+        elif Path(path).is_file():
+            text = Path(path).read_text(encoding="utf-8", errors="replace")
         else:
             continue
         if "\0" not in text:
@@ -172,6 +172,9 @@ def scan_commits(rules, refs: str) -> list[str]:
 
 
 def run(argv: list[str]) -> list[str]:
+    if len(argv) == 2:
+        argv = [argv[0], str(Path(argv[1]).resolve())]
+    os.chdir(git("rev-parse", "--show-toplevel").strip())
     listed = subprocess.run(
         ["git", "config", "--get-all", "publiccheck.terms"], capture_output=True, text=True
     )
