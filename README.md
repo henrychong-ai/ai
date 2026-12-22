@@ -37,9 +37,9 @@ Autonomous domain specialists that handle complex, multi-step tasks. Copy to `~/
 | [media-downloader](claude-code/agents/media-downloader.md) | Download videos/audio from web URLs using yt-dlp |
 | [opus-worker](claude-code/agents/opus-worker.md) | General delegated worker pinned to the latest Opus at `medium` — implementation, codebase work, research, and analysis that need judgement; use instead of `general-purpose`, which inherits the session's model and effort |
 | [opus-worker-high](claude-code/agents/opus-worker-high.md) | High-effort worker pinned to the latest Opus at `high` — state and concurrency, live-data migrations and backfills, security-sensitive code, and fixes after a failed review round |
-| [sonnet-worker](claude-code/agents/sonnet-worker.md) | Lower-cost delegated worker pinned to the latest Sonnet at `medium` — well-specified, checkable volume work (mechanical edits, batch operations, conversions, doc updates) |
+| [sonnet-worker](claude-code/agents/sonnet-worker.md) | Lower-cost delegated worker pinned to the latest Sonnet at `medium` — well-specified, checkable volume work (mechanical edits, non-destructive batch operations, conversions, doc updates) |
 
-The five worker agents (`haiku-worker`, `sonnet-worker`, `opus-worker`, `opus-worker-high`, `fable-worker`) are a set of leaf workers for a main session to delegate to: their descriptions route between each other, each pins a model family alias and an effort level so a spawn never inherits the session's, and none can spawn further subagents. `sonnet-worker`, `opus-worker`, `opus-worker-high`, and `fable-worker` belong together; `haiku-worker` is optional and the others do not route down to it. On Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, or Claude Platform on AWS the aliases resolve to each provider's own target; see the `instruction-creator` skill's `references/model-compatibility-index.md`.
+The five worker agents (`haiku-worker`, `sonnet-worker`, `opus-worker`, `opus-worker-high`, `fable-worker`) are a set of leaf workers for a main session to delegate to: their descriptions route between each other, each pins a model family alias and an effort level so a spawn never inherits the session's, and none can spawn further subagents. None of them pushes, deploys, publishes or sends, even if its brief says to: they prepare the step and report it. `sonnet-worker`, `opus-worker`, `opus-worker-high`, and `fable-worker` belong together; `haiku-worker` is optional and the others do not route down to it. On Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, or Claude Platform on AWS the aliases resolve to each provider's own target; see the `instruction-creator` skill's `references/model-compatibility-index.md`.
 
 ### Skills
 
@@ -86,17 +86,19 @@ Ready-to-use [Gemini Custom Gems](https://gemini.google.com/). Copy the instruct
 
 ```
 ai/
+├── .githooks/            # Checks for secrets and private details (see Contributing)
 ├── claude-code/
 │   ├── agents/           # Autonomous domain specialists
 │   ├── commands/         # Custom slash commands
 │   ├── plugins/          # Reusable configuration packages
 │   │   └── statusline/   # Cost, context, and utilization metrics
 │   └── skills/           # Bundled knowledge packages
-└── gemini-gems/
-    ├── dossier/          # OSINT intelligence dossier generator
-    │   ├── dossier.md
-    │   └── attachments/  # Knowledge base files (.txt)
-    └── gemini-gem-creator.md   # Gem creation methodology (build / convert / optimise gems)
+├── gemini-gems/
+│   ├── dossier/          # OSINT intelligence dossier generator
+│   │   ├── dossier.md
+│   │   └── attachments/  # Knowledge base files (.txt)
+│   └── gemini-gem-creator.md   # Gem creation methodology (build / convert / optimise gems)
+└── scripts/              # The private-detail check the hooks run
 ```
 
 ## Usage
@@ -137,12 +139,10 @@ Each gem is one markdown file with instructions between its first `---BEGIN GEM 
 
 ## Contributing
 
-1. Fork this repository
-2. Create your feature branch
-3. Ensure all sensitive/personal information is removed
-4. Submit a pull request
-
-## Contributing
+1. Fork this repository and create a feature branch.
+2. Turn on the checks below.
+3. Remove anything personal or sensitive, and use invented names in examples.
+4. Submit a pull request.
 
 Commits here are checked for secrets and private details before they leave your machine. Turn the checks on once per clone (needs [gitleaks](https://github.com/gitleaks/gitleaks) and Python 3.10 or later):
 
