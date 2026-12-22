@@ -1,0 +1,8 @@
+#!/bin/sh
+# Block secrets and private details before they are committed.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is required: brew install gitleaks" >&2
+  exit 1
+fi
+gitleaks git --staged --no-banner --redact . || exit 1
+exec python3 -B scripts/check_public_content.py --staged

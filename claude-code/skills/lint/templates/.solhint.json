@@ -1,0 +1,16 @@
+{
+  "extends": "solhint:recommended",
+  "rules": {
+    "compiler-version": ["error", "^0.8.28"],
+    "func-visibility": ["warn", { "ignoreConstructors": true }],
+    "gas-custom-errors": "warn",
+    "max-line-length": ["warn", 120],
+    "no-console": "error",
+    "no-empty-blocks": "warn",
+    "no-unused-vars": "error",
+    "avoid-tx-origin": "error",
+    "check-send-result": "error",
+    "reentrancy": "warn",
+    "use-natspec": "warn"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "statusline",
+  "description": "Statusline configuration showing model, costs, context usage, and rate limit metrics",
+  "author": {
+    "name": "Henry Chong",
+    "url": "https://github.com/henrychong-ai"
+  },
+  "version": "1.6.0",
+  "keywords": [
+    "statusline",
+    "monitoring",
+    "costs",
+    "usage"
+  ]
+}

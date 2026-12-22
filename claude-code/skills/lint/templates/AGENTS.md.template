@@ -1,0 +1,39 @@
+# Project Instructions - Code Quality
+
+<!--
+USAGE: merge this section into the project's AGENTS.md (canonical for every coding
+agent); CLAUDE.md is a one-line `@AGENTS.md` import shim. Delete the parts that do
+not apply: this file loads every session, so keep it short.
+-->
+
+## Linting Stack
+
+- **Linter**: Oxlint (`.oxlintrc.json`), plus residual ESLint for gap plugins only
+- **Formatter**: Biome (`biome.json`, linter disabled; also sorts imports)
+- **Type checker**: `tsc --noEmit`
+- **Hooks**: Husky pre-commit (gitleaks secret scan, then lint-staged) and commit-msg (commitlint)
+
+## Commands
+
+```bash
+pnpm lint          # Oxlint (+ residual ESLint if configured)
+pnpm lint:fix      # Oxlint auto-fix (+ residual ESLint if configured)
+pnpm format        # Biome: format + organise imports
+pnpm format:check  # Biome check (CI)
+pnpm typecheck     # tsc --noEmit
+pnpm check         # all of the above
+```
+
+## Code Quality Rules
+
+- Lint commands run with `--max-warnings=0`: leave zero warnings.
+- Run `pnpm check` after changing code and before committing.
+- Use `unknown` plus narrowing instead of `any`.
+
+## Framework Notes
+
+<!-- Keep the lines that apply -->
+
+<!-- React / Next.js: Oxlint react, jsx-a11y and nextjs plugins (built in, no extra packages) -->
+<!-- Vue: Oxlint lints <script>; residual ESLint (eslint-plugin-vue) lints <template> -->
+<!-- Node.js: Oxlint node plugin (built in) -->
